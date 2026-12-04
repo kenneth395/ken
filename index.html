@@ -1,0 +1,378 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baby Baptism Invitation</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #044685, #ffffff, #05497e);
+    font-family: Georgia, serif;
+    overflow-x: hidden;
+}
+
+.decoration {
+    position: fixed;
+    font-size: 35px;
+    animation: float 4s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.d1 { top: 8%; left: 8%; }
+.d2 { top: 15%; right: 10%; animation-delay: 1s; }
+.d3 { bottom: 10%; left: 10%; animation-delay: 2s; }
+.d4 { bottom: 12%; right: 10%; animation-delay: 1.5s; }
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+.container {
+    text-align: center;
+    padding: 30px 15px;
+    width: 100%;
+}
+
+.heading {
+    color: #649ac3;
+    font-size: 24px;
+    margin-bottom: 45px;
+    letter-spacing: 2px;
+}
+
+/* Envelope */
+.envelope {
+    position: relative;
+    width: 320px;
+    height: 215px;
+    margin: auto;
+    background: #a8d1f1;
+    border-radius: 5px;
+    cursor: pointer;
+    box-shadow: 0 10px 30px #709ecb44;
+    perspective: 1000px;
+    transition: margin-top .7s ease;
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-left: 160px solid transparent;
+    border-right: 160px solid transparent;
+    border-top: 125px solid #7eb5e1;
+    transform-origin: top;
+    transition: transform .7s;
+    z-index: 5;
+}
+
+.envelope::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    border-left: 160px solid #c7e4fa;
+    border-right: 160px solid #c7e4fa;
+    border-top: 108px solid transparent;
+    border-bottom: 108px solid #b4d9f5;
+    z-index: 4;
+}
+
+/* Letter */
+.letter {
+    position: absolute;
+    width: 290px;
+    height: 195px;
+    left: 50%;
+    bottom: 5px;
+    transform: translateX(-50%);
+    background: #fff;
+    border: 2px solid #c6e1f7;
+    border-radius: 12px;
+    padding: 20px 12px;
+    color: #608bb1;
+    text-align: center;
+    transition: all 1s ease;
+    z-index: 2;
+    overflow-y: auto;
+}
+
+.letter h2 {
+    color: #5792c2;
+    font-size: 22px;
+    margin: 10px 0;
+}
+
+.letter h3 {
+    color: #8ab6d9;
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+.letter p {
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.letter .baby-name {
+    font-size: 27px;
+    font-weight: bold;
+    color: #568dbb;
+    margin: 12px 0;
+}
+
+/* Baby Photo Circle */
+.baby-photo {
+    width: 120px;
+    height: 120px;
+    margin: 15px auto;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 4px solid #b4d9f5;
+    box-shadow: 0 4px 15px #709ecb55;
+    background: #eaf5ff;
+    flex-shrink: 0;
+}
+
+.baby-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.divider {
+    width: 65px;
+    height: 2px;
+    background: #b4d9f5;
+    margin: 12px auto;
+}
+
+.teddy {
+    position: absolute;
+    top: 72px;
+    left: 130px;
+    font-size: 48px;
+    z-index: 6;
+    transition: .5s;
+}
+
+.side-teddy {
+    position: absolute;
+    top: -55px;
+    left: -35px;
+    font-size: 65px;
+}
+
+.bottom-teddy {
+    position: absolute;
+    bottom: -45px;
+    right: -35px;
+    font-size: 60px;
+}
+
+/* Opening Animation */
+.envelope.open::before {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope.open {
+    margin-top: 240px;
+}
+
+.envelope.open .letter {
+    height: 430px;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 6;
+    box-shadow: 0 5px 25px #709ecb44;
+}
+
+.envelope.open .teddy {
+    opacity: 0;
+    transform: scale(0);
+}
+
+.instruction {
+    margin-top: 55px;
+    color: #659bc4;
+    font-size: 13px;
+    letter-spacing: 2px;
+    animation: pulse 1.5s infinite;
+}
+
+/* Bottom Clouds */
+.bottom-clouds {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: -15px;
+    position: relative;
+    z-index: 1;
+    gap: 0;
+}
+
+.bottom-clouds span {
+    font-size: 65px;
+    filter: hue-rotate(175deg) saturate(1.5);
+    color: #559bd3;
+    margin: -12px;
+    animation: cloudFloat 3s ease-in-out infinite;
+}
+
+.bottom-clouds span:nth-child(2) {
+    font-size: 85px;
+    animation-delay: .5s;
+}
+
+.bottom-clouds span:nth-child(3) {
+    animation-delay: 1s;
+}
+
+@keyframes cloudFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes pulse {
+    50% { opacity: .5; }
+}
+
+@media(max-width: 400px) {
+    .envelope {
+        transform: scale(.9);
+    }
+
+    .envelope.open {
+        margin-top: 220px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="decoration d1">☁️</div>
+<div class="decoration d2">⭐</div>
+<div class="decoration d3">🧸</div>
+<div class="decoration d4">💙</div>
+
+<div class="container">
+
+    <h1 class="heading">🤍 A Special Invitation 🤍</h1>
+
+    <div class="envelope" id="envelope"
+         onclick="openEnvelope()">
+
+        <div class="side-teddy">🧸</div>
+        <div class="bottom-teddy">🧸</div>
+
+        <div class="letter">
+
+            <h3>✧ A LITTLE BLESSING FROM ABOVE ✧</h3>
+
+            <h2>You're Invited!</h2>
+
+            <p>
+                With grateful hearts, we invite you
+                to celebrate the
+            </p>
+
+            <h2>Holy Baptism</h2>
+
+            <p>of our beloved little angel</p>
+
+            <!-- BABY PHOTO -->
+            <div class="baby-photo">
+                <img src="baby.jpg" alt="Baby Photo">
+            </div>
+
+            <div class="baby-name">
+                BABY'S NAME
+            </div>
+
+            <div class="divider"></div>
+
+            <p>🤍 <b>BAPTISM DETAILS</b></p>
+            <p>📅 Date: [Baptism Date]</p>
+            <p>⏰ Time: [Baptism Time]</p>
+            <p>⛪ Church: [Church Name]</p>
+
+            <br>
+
+            <p>💙 <b>RECEPTION</b></p>
+            <p>📍 Venue: [Reception Venue]</p>
+            <p>⏰ Time: [Reception Time]</p>
+
+            <br>
+
+            <p>🧸 <b>GODPARENTS</b></p>
+            <p>[Names of Godparents]</p>
+
+            <div class="divider"></div>
+
+            <p>
+                Thank you for being part of
+                our baby's special day.
+            </p>
+
+            <h3>GOD BLESS YOU! 🤍</h3>
+
+            <p>With love,</p>
+            <p><b>[Parents' Names]</b></p>
+
+        </div>
+
+        <div class="teddy">🧸💙</div>
+
+    </div>
+
+    <p class="instruction" id="instruction">
+        ✨ CLICK THE ENVELOPE TO OPEN ✨
+    </p>
+
+    <div class="bottom-clouds">
+        <span>☁️</span>
+        <span>☁️</span>
+        <span>☁️</span>
+    </div>
+
+</div>
+
+<script>
+function openEnvelope() {
+    const envelope = document.getElementById("envelope");
+    const instruction = document.getElementById("instruction");
+
+    envelope.classList.toggle("open");
+
+    if (envelope.classList.contains("open")) {
+        instruction.innerHTML = "🤍 A LITTLE BLESSING FROM ABOVE 🤍";
+    } else {
+        instruction.innerHTML = "✨ CLICK THE ENVELOPE TO OPEN ✨";
+    }
+}
+</script>
+
+</body>
+</html>
